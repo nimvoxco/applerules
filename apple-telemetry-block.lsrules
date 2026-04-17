@@ -1,0 +1,55 @@
+{
+  "name": "Block Apple Telemetry — Profile B",
+  "description": "Blocks Apple telemetry, Wi-Fi/IP geolocation, Siri/Spotlight Suggestions, ad tracking, crash upload, and Find-My-network endpoints. Keeps iMessage/APNs, App Store, Software Update, and OCSP (to avoid slow app launches). Import via Little Snitch → File → Open Rule Group File. Toggle sections by deleting the block.",
+  "rules": [
+
+    { "action": "deny", "process": "any", "remote-domains": "xp.apple.com",                  "notes": "Analytics — general" },
+    { "action": "deny", "process": "any", "remote-domains": "metrics.apple.com",              "notes": "Analytics — metrics" },
+    { "action": "deny", "process": "any", "remote-domains": "metrics.icloud.com",             "notes": "iCloud analytics" },
+    { "action": "deny", "process": "any", "remote-domains": "metrics.mzstatic.com",           "notes": "iTunes/Store metrics" },
+    { "action": "deny", "process": "any", "remote-domains": "diagassets.apple.com",           "notes": "Diagnostic assets" },
+    { "action": "deny", "process": "any", "remote-hosts":   "bag.itunes.apple.com",           "notes": "Analytics bucket config" },
+    { "action": "deny", "process": "any", "remote-domains": "submissions.apple.com",          "notes": "Diag submissions" },
+    { "action": "deny", "process": "any", "remote-domains": "radarsubmissions.apple.com",     "notes": "Radar (bug) submissions" },
+    { "action": "deny", "process": "any", "remote-domains": "weather-analytics-events.apple.com", "notes": "Weather telemetry" },
+    { "action": "deny", "process": "any", "remote-domains": "mensura.cdn-apple.com",          "notes": "Measurement CDN" },
+
+    { "action": "deny", "process": "any", "remote-hosts":   "gs-loc.apple.com",               "notes": "*** PRIMARY Wi-Fi/cell location lookup ***" },
+    { "action": "deny", "process": "any", "remote-hosts":   "gs-loc-cn.apple.com",            "notes": "Wi-Fi location (CN)" },
+    { "action": "deny", "process": "any", "remote-domains": "ls.apple.com",                   "notes": "Location services umbrella (gsp*-ssl.ls.apple.com). WARNING: also breaks Maps tiles." },
+    { "action": "deny", "process": "any", "remote-domains": "gsp-ssl.ls-apple.com.akadns.net","notes": "Akamai LS edge" },
+    { "action": "deny", "process": "any", "remote-hosts":   "configuration.ls.apple.com",     "notes": "Location config" },
+    { "action": "deny", "process": "any", "remote-domains": "geoanalytics.apple.com",         "notes": "geoanalyticsd" },
+
+    { "action": "deny", "process": "any", "remote-hosts":   "guzzoni.apple.com",              "notes": "Siri backend" },
+    { "action": "deny", "process": "any", "remote-domains": "smoot.apple.com",                "notes": "Siri/Safari/Spotlight Suggestions (api*.smoot.apple.com)" },
+    { "action": "deny", "process": "any", "remote-domains": "parsec.apple.com",               "notes": "Spotlight Suggestions (parsecd)" },
+    { "action": "deny", "process": "any", "remote-hosts":   "parsecapi.apple.com",            "notes": "Parsec API" },
+    { "action": "deny", "process": "any", "remote-hosts":   "dictation.apple.com",            "notes": "Server-side dictation" },
+    { "action": "deny", "process": "any", "remote-hosts":   "feedbackws.icloud.com",          "notes": "Siri feedback uploads" },
+
+    { "action": "deny", "process": "any", "remote-hosts":   "iadsdk.apple.com",               "notes": "Ad SDK" },
+    { "action": "deny", "process": "any", "remote-hosts":   "iad.apple.com",                  "notes": "iAd network" },
+    { "action": "deny", "process": "any", "remote-hosts":   "iadworkbench.apple.com",         "notes": "Ad attribution" },
+    { "action": "deny", "process": "any", "remote-hosts":   "serverapi.iad.apple.com",        "notes": "Ad server" },
+    { "action": "deny", "process": "any", "remote-domains": "ads.apple.com",                  "notes": "Apple Ads" },
+
+    { "action": "deny", "process": "any", "remote-hosts":   "cl1.apple.com",                  "notes": "Crash log upload" },
+    { "action": "deny", "process": "any", "remote-hosts":   "cl2.apple.com",                  "notes": "Crash log upload" },
+    { "action": "deny", "process": "any", "remote-hosts":   "cl3.apple.com",                  "notes": "Crash log upload" },
+    { "action": "deny", "process": "any", "remote-hosts":   "cl4.apple.com",                  "notes": "Crash log upload" },
+    { "action": "deny", "process": "any", "remote-hosts":   "cl5.apple.com",                  "notes": "Crash log upload" },
+    { "action": "deny", "process": "any", "remote-domains": "cl1-cdn.origin-apple.com.akadns.net", "notes": "Crash CDN" },
+
+    { "action": "deny", "process": "any", "remote-hosts":   "fmfmobile.icloud.com",           "notes": "Find My Friends mobile" },
+    { "action": "deny", "process": "any", "remote-hosts":   "fmipmobile.icloud.com",          "notes": "Find My iPhone mobile" },
+    { "action": "deny", "process": "any", "remote-hosts":   "fmip.icloud.com",                "notes": "Find My umbrella" },
+    { "action": "deny", "process": "any", "remote-domains": "searchparty.apple.com",          "notes": "Find My network" },
+    { "action": "deny", "process": "any", "remote-domains": "searchparty-payload.apple.com",  "notes": "Find My payload" },
+
+    { "action": "allow", "process": "any", "remote-hosts":   "ocsp.apple.com",                "notes": "KEEP allowed — blocking slows app launches (OCSP check)" },
+    { "action": "allow", "process": "any", "remote-hosts":   "ocsp2.apple.com",               "notes": "KEEP allowed" },
+    { "action": "allow", "process": "any", "remote-hosts":   "crl.apple.com",                 "notes": "KEEP allowed — CRL" },
+    { "action": "allow", "process": "any", "remote-hosts":   "ppq.apple.com",                 "notes": "KEEP allowed — notarization" }
+  ]
+}

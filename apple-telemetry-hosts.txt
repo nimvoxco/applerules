@@ -1,0 +1,67 @@
+# Append to /etc/hosts to block Apple telemetry without a firewall.
+# Install:   sudo sh -c 'cat /Users/developer/Documents/apple-telemetry-hosts.txt >> /etc/hosts'
+# Flush DNS: sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder
+#
+# NOTE: /etc/hosts blocks by name only. Services that hardcode IPs or use
+# DoH (DNS-over-HTTPS) will bypass this. Use Little Snitch for full coverage.
+#
+# --- Analytics / diagnostics ---
+0.0.0.0 xp.apple.com
+0.0.0.0 metrics.apple.com
+0.0.0.0 metrics.icloud.com
+0.0.0.0 metrics.mzstatic.com
+0.0.0.0 diagassets.apple.com
+0.0.0.0 bag.itunes.apple.com
+0.0.0.0 submissions.apple.com
+0.0.0.0 radarsubmissions.apple.com
+0.0.0.0 weather-analytics-events.apple.com
+0.0.0.0 mensura.cdn-apple.com
+
+# --- Wi-Fi / cell / IP location (BIGGEST one) ---
+0.0.0.0 gs-loc.apple.com
+0.0.0.0 gs-loc-cn.apple.com
+0.0.0.0 configuration.ls.apple.com
+# WARNING: the next block also breaks Apple Maps tiles. Comment out if you use Maps.
+0.0.0.0 gsp-ssl.ls.apple.com
+0.0.0.0 gsp10-ssl.ls.apple.com
+0.0.0.0 gsp11-ssl.ls.apple.com
+0.0.0.0 gsp85-ssl.ls.apple.com
+0.0.0.0 gspe1-ssl.ls.apple.com
+0.0.0.0 gspe21-ssl.ls.apple.com
+0.0.0.0 gspe35-ssl.ls.apple.com
+
+# --- Siri / Spotlight / Safari Suggestions ---
+0.0.0.0 guzzoni.apple.com
+0.0.0.0 smoot.apple.com
+0.0.0.0 api.smoot.apple.com
+0.0.0.0 api2.smoot.apple.com
+0.0.0.0 api-edge.smoot.apple.com
+0.0.0.0 api-glb-aeuw.smoot.apple.com
+0.0.0.0 parsec.apple.com
+0.0.0.0 parsecapi.apple.com
+0.0.0.0 dictation.apple.com
+0.0.0.0 feedbackws.icloud.com
+
+# --- Ad tracking ---
+0.0.0.0 iadsdk.apple.com
+0.0.0.0 iad.apple.com
+0.0.0.0 iadworkbench.apple.com
+0.0.0.0 serverapi.iad.apple.com
+
+# --- Crash log upload ---
+0.0.0.0 cl1.apple.com
+0.0.0.0 cl2.apple.com
+0.0.0.0 cl3.apple.com
+0.0.0.0 cl4.apple.com
+0.0.0.0 cl5.apple.com
+
+# --- Find My network (crowd-sourced BLE) ---
+0.0.0.0 fmfmobile.icloud.com
+0.0.0.0 fmipmobile.icloud.com
+
+# --- DO NOT BLOCK (kept here as reference) ---
+# ocsp.apple.com  - cert revocation; blocking slows app launches
+# ppq.apple.com   - notarization
+# gateway.icloud.com - iCloud sync
+# init.itunes.apple.com / init.ess.apple.com - iMessage/FaceTime registration
+# *.push.apple.com - APNs
